@@ -16,3 +16,9 @@ infinite unique critters (every one is generated from its signal).
 ## Log
 - 2026-12-11: folder, git, role file. Built v1 (tuner, waterfall, 6 bands, spoofs, gremlins, station, log, QSL cards,
   daily WANTED, night skip, PWA offline).
+- 2026-12-11: deployed. Repo CapSail/squelch-r7q2 (public, Pages from main root), live https://capsail.github.io/squelch-r7q2/
+  (noindex, no analytics/counter). Deploy = commit + push; bump `V` in `sw.js` each time. `CLAUDE.md` is local only (git-ignored).
+  Tested at 390x844 in the browser pane: power on, dial + waterfall drag, lock and catch, QSL card, spoof, gremlin explosion,
+  station ON AIR, log/dex. The pane can't register service workers on any site (Motes too), so offline is not verified there.
+  Test hooks in the console: `__sq.state`, `__sq.tuneTo(x)`, `__sq.plant('s'|'g'|'c')`, `__sq.give(n)`.
+  Ideas for later: decode the numbers band for a secret critter, critters that breed on the station, share a QSL card as an image.
