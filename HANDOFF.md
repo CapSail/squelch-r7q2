@@ -1,0 +1,18 @@
+# SQUELCH: handoff log
+
+## The pitch
+**SQUELCH: there's something living in the static.** You hold an old portable radio with a little CRT on top. Spin the
+chunky detented dial (every click buzzes your thumb) through roaring static while an SDR-style waterfall scrolls below.
+Somewhere in the noise, tiny pixel critters are broadcasting: each one hums its own 8-note tune, and as you drift onto its
+frequency the hiss drops away, the tune comes into tune, and the critter fades out of the snow on the CRT. Hold it steady
+and LOCK it to catch it: a QSL card prints with its callsign, frequency and a dumb little bio ("Afraid of Pi-hole"). Every
+band plays differently: Airband critters drift like Doppler, Marine ones bob in and out on the waves, Ham critters spook if
+you spin too fast, satellites pass overhead and are gone, and the `???` numbers band hops. Read the waterfall like a SOC
+analyst: some traces are **spoofs** (too clean, never wobble) that pull a mask off and laugh at you, and **gremlins** jump
+around and blow up when caught. Everything you catch moves into your **Station**, a little TV where your critters bounce and
+play their tunes together as one band you build yourself. A daily WANTED critter, night-time rare skip, 54 species to log,
+infinite unique critters (every one is generated from its signal).
+
+## Log
+- 2026-12-11: folder, git, role file. Built v1 (tuner, waterfall, 6 bands, spoofs, gremlins, station, log, QSL cards,
+  daily WANTED, night skip, PWA offline).

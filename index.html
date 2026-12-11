@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SQUELCH</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="logo">SQUEL<span>CH</span></div>
+    <button id="wanted" class="chip wanted" aria-label="Today's wanted critter"><canvas id="wantedCv" width="24" height="24"></canvas><span id="wantedTxt">WANTED</span></button>
+    <div class="count" title="Critters caught"><b id="count">0</b><small>caught</small></div>
+    <button id="mute" class="iconbtn" aria-label="Sound on or off">SND</button>
+  </header>
+
+  <main>
+    <section id="v-tune" class="view on">
+      <div class="crt-wrap" id="crtWrap">
+        <canvas id="crt" width="160" height="120"></canvas>
+        <div class="crt-glass"></div>
+        <div class="crt-off" id="crtOff"><button id="power" class="power"><i></i>POWER</button><p>sound on · best with headphones</p></div>
+      </div>
+      <div class="readout">
+        <div class="freq"><span class="ghost" id="freqGhost">888.888</span><span id="freq">---.---</span><small id="unit">MHz</small></div>
+        <div class="smeter" id="smeter"></div>
+      </div>
+      <div class="lockbar"><div id="lockfill"></div><span id="status">~ static ~</span></div>
+      <div class="wf-wrap" id="wfWrap">
+        <canvas id="wf" width="180" height="84"></canvas>
+        <div class="needle"></div>
+        <canvas id="scale" width="360" height="16"></canvas>
+      </div>
+      <div class="bands" id="bands"></div>
+      <div class="dialrow">
+        <div class="dial" id="dial"><div class="dial-grip" id="dialGrip"><div class="dial-dot"></div></div><div class="dial-cap"></div></div>
+        <div class="dial-hint" id="dialHint">spin the dial</div>
+      </div>
+    </section>
+
+    <section id="v-station" class="view">
+      <div class="st-head"><h2>YOUR STATION</h2><button id="onair" class="onair">ON AIR</button></div>
+      <div class="st-tv"><canvas id="stv" width="180" height="230"></canvas><div class="crt-glass"></div></div>
+      <p class="st-hint" id="stHint">Catch critters and they move in here. Tap one to see its card. Up to 8 at a time.</p>
+    </section>
+
+    <section id="v-log" class="view">
+      <div class="logstats" id="logstats"></div>
+      <div id="dex"></div>
+      <h3 class="lh">Every catch</h3>
+      <div id="catches" class="catches"></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-v="tune" class="on">TUNE</button>
+    <button data-v="station">STATION</button>
+    <button data-v="log">LOG</button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="modal hidden"><div class="card" id="card"></div></div>
+  <div id="flash"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
