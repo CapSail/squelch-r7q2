@@ -22,3 +22,9 @@ infinite unique critters (every one is generated from its signal).
   station ON AIR, log/dex. The pane can't register service workers on any site (Motes too), so offline is not verified there.
   Test hooks in the console: `__sq.state`, `__sq.tuneTo(x)`, `__sq.plant('s'|'g'|'c')`, `__sq.give(n)`.
   Ideas for later: decode the numbers band for a secret critter, critters that breed on the station, share a QSL card as an image.
+
+## 2026-12-11 · Install prompt (PM ask)
+- Manifest: separate `any` and `maskable` icons (new `icon-maskable-192/512.png`, critter at 42% so it sits in the safe circle; made by `scripts/icons.mjs`), added `id`.
+- New `js/install.js`: "Get the app" card under the header, shown ~6s after POWER (never over the POWER button). Android/Chrome: INSTALL button via `beforeinstallprompt`. iPhone/iPad: Share → Add to Home Screen steps. Hidden when standalone/installed; × hides it for 14 days (`squelch.installHide`).
+- SW `V` → `squelch-2`, new files in `FILES`.
+- Tested at 390x844 with a faked install event (the pane never fires the real one): card shows, INSTALL calls prompt(), × saves 14-day hide. Test hook `window.__sqInstall.show('ios'|'android')`.

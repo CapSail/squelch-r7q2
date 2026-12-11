@@ -173,3 +173,20 @@ main { flex: 1; position: relative; min-height: 0; }
   .readout { margin-top: 8px; } .freq { font-size: 24px; }
   .top { padding-top: 4px; } .tabs button { padding: 9px 0; }
 }
+
+/* get the app card */
+.ia { position: fixed; z-index: 25; left: 50%; top: calc(env(safe-area-inset-top) + 48px); width: min(94vw, 450px); transform: translate(-50%, -14px); opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, #221c16, #15110d); border: 1px solid var(--amberD); border-radius: 14px; padding: 10px 10px 10px 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,179,71,.08) inset, 0 0 18px rgba(94,240,255,.12); transition: opacity .3s, transform .3s cubic-bezier(.2,1.4,.4,1); }
+.ia.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.ia-row { display: flex; align-items: center; gap: 10px; }
+.ia-icon { width: 42px; height: 42px; border-radius: 10px; image-rendering: pixelated; box-shadow: 0 0 10px rgba(94,240,255,.35); flex: none; }
+.ia-txt { flex: 1; line-height: 1.25; min-width: 0; }
+.ia-txt b { display: block; color: var(--amber); letter-spacing: 1px; font-size: 14px; }
+.ia-txt small { color: var(--dim); font-size: 11px; }
+.ia-go { flex: none; background: var(--amber); color: #1a1208; border: 0; border-radius: 999px; padding: 8px 13px; font-weight: 900; letter-spacing: 1px; font-size: 12px; box-shadow: 0 0 12px rgba(255,179,71,.5); }
+.ia-go:active { transform: scale(.95); }
+.ia-x { flex: none; background: none; border: 0; color: var(--dim); font-size: 22px; line-height: 1; padding: 2px 6px; align-self: flex-start; }
+.ia-steps { margin: 8px 0 0; padding: 8px 10px 4px 30px; border-top: 1px dashed var(--edge); font-size: 12px; color: var(--ink); line-height: 1.9; }
+.ia-steps b { color: var(--cyan); }
+.ia-share { width: 18px; height: 18px; vertical-align: -4px; color: var(--cyan); background: rgba(94,240,255,.1); border-radius: 4px; padding: 1px; }

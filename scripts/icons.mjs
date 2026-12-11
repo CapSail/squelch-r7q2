@@ -11,9 +11,10 @@ function png(w, h, rgba) {
   const ih = Buffer.alloc(13); ih.writeUInt32BE(w, 0); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 6;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
-for (const S of [192, 512]) {
+// plain icons fill 60%; maskable ones keep the critter inside the 80% safe circle
+for (const [S, fill, name] of [[192, .6, 'icon-192'], [512, .6, 'icon-512'], [192, .42, 'icon-maskable-192'], [512, .42, 'icon-maskable-512']]) {
   const out = Buffer.alloc(S * S * 4);
-  const scale = Math.floor(S * 0.6 / SIZE), off = Math.floor((S - SIZE * scale) / 2);
+  const scale = Math.floor(S * fill / SIZE), off = Math.floor((S - SIZE * scale) / 2);
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const i = (y * S + x) * 4;
     // dark CRT with scanlines and a cyan glow
@@ -26,6 +27,6 @@ for (const S of [192, 512]) {
     const sx = Math.floor((x - off) / scale), sy = Math.floor((y - off) / scale);
     if (sx >= 0 && sy >= 0 && sx < SIZE && sy < SIZE) { const j = (sy * SIZE + sx) * 4; if (px[j + 3]) { out[i] = px[j]; out[i + 1] = px[j + 1]; out[i + 2] = px[j + 2]; } }
   }
-  fs.writeFileSync(path.join(root, `icon-${S}.png`), png(S, S, out));
+  fs.writeFileSync(path.join(root, `${name}.png`), png(S, S, out));
 }
 console.log('icons written');
